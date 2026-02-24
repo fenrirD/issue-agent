@@ -1,0 +1,50 @@
+body {
+  margin: 0;
+  font-family: Pretendard, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.app-wrap {
+  max-width: 640px;
+  margin: 48px auto;
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.field {
+  margin-bottom: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+input {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 0 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  height: 36px;
+  border-radius: 8px;
+  border: 0;
+  background: #2563eb;
+  color: #fff;
+  padding: 0 12px;
+}
+
+pre {
+  background: #0b1220;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 120px;
+}

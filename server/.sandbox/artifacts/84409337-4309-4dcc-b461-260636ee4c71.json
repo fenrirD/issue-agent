@@ -1,0 +1,29 @@
+{
+  "id": "84409337-4309-4dcc-b461-260636ee4c71",
+  "request": "로그인 기능을 구현해줘\n1. 서버는 java, spring boot, restApi \n2. ui는 vue로 axios 사용할것.",
+  "generatedAt": "2026-02-23T03:26:51.978Z",
+  "ownerPoints": [
+    {
+      "agentId": "backend",
+      "keyPoint": "{\"type\":\" {\"type\":\" {\"type\":\" {\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":8460,\"cached_input_tokens\":8192,\"output_tokens\":219...",
+      "scope": "{\"type\":\" {\"type\":\" {\"type\":\" {\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":8460,\"cached_input_tokens\":8192,\"output_tokens\":219...",
+      "output": "설계 문서 업데이트 + API/데이터 모델/미들웨어 반영",
+      "acceptance": "{\"type\":\" {\"type\":\" {\"type\":\" {\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":8460,\"cached_input_tokens\":8192,\"output_tokens\":219...가 실제 구현/운영 항목에서 검증되었으며, 미해결 이슈는 다음 단계로 인수인계됨",
+      "risk": "019c8888-c980-7e01-bb64-0f6155248fbb 1) 결정 요약 - 백엔드는 JWT Access/Refresh 분리 인증으로 로그인 API를 구현한다. - 사용자 비밀번호는 BCrypt 해시 저장, 계정상태·권한은 토큰 클레임/DB 상태로 분리한다. - Vue Axios는 인터셉터로 토큰 갱신, 헤더 주입, 공통 실패 처리를 통합한다. 2) 근거 - users, login_attempts, refresh_tokens 스키마를 두어 보안 이력, 잠금, 폐기를 추적한다. - 로그인 DTO에 형식/길이/빈도 제한 검증을 두어 입력 기반 공격을 선제 차단한다. - 인증/로그기록/토큰발급은 단일 트랜잭션으로 묶어 상태 불일치를 방지한다. - DB 타임아웃·재시도 제한·서킷브레이크로 인증 경로 장애 전파를 최소화한다. 3) 리스크 - Refresh 토큰 저장소가 없으면 탈취 토큰 강제 폐기가 어려워 재침해 위험이 커진다. - 인증 실패 로그를 과도하게 쓰면 동시 접속 구간에서 DB I/O 병목이 생길 수 있다. - 갱신/재로그인 정책이 약하면 토큰 유효기간과 강제 종료 시점이 불명확해진다. - Axios 재요청 로직이 잘못되면 중복 재전송·무한 루프로 지연 및 과부하가 발생한다. 4) 실행 체크리스트 - [] POST /api/auth/login, /api/auth/logout, /api/auth/refresh 정의 - [] users/login_attempts/refresh_tokens 엔티티 및 인덱스 적용 - [] Spring Security 필터 체인과 권한별 API 인가 매핑 - [] @Valid + 실패 횟수 기반 Rate Limit 정책 적용 - [] axios 인스턴스, 인터셉터, 갱신 시나리오 분기 설계 - [] @Transactional 경계, 감사로그, 토큰 폐기 정책 확정 turn.completed"
+    },
+    {
+      "agentId": "frontend",
+      "keyPoint": "{\"type\":\" {\"type\":\" {\"type\":\" {\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":8441,\"cached_input_tokens\":8064,\"output_tokens\":140...",
+      "scope": "{\"type\":\" {\"type\":\" {\"type\":\" {\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":8441,\"cached_input_tokens\":8064,\"output_tokens\":140...",
+      "output": "설계 문서 업데이트 + API/데이터 모델/미들웨어 반영",
+      "acceptance": "{\"type\":\" {\"type\":\" {\"type\":\" {\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":8441,\"cached_input_tokens\":8064,\"output_tokens\":140...가 실제 구현/운영 항목에서 검증되었으며, 미해결 이슈는 다음 단계로 인수인계됨",
+      "risk": "019c8888-c97f-7333-9095-a470e63dda37 1) 결정 요약 - 단일 `/login` 화면에서 계정/비밀번호 입력 후 JWT 기반 세션으로 처리한다. - 서버는 `POST /auth/login`, `/auth/refresh`, `/auth/logout` 3개로 역할을 분리한다. - Vue에서는 전역 상태로 사용자 정보·권한·로딩 상태를 관리하고 라우트 진입을 보호한다. 2) 근거 - Java Spring Boot JWT 발급/검증을 분리하면 보안 정책 변경이 쉬워 유지보수가 좋아진다. - HTTP-only 쿠키 저장소를 쓰면 토큰 탈취 위험을 낮추고 프런트 노출 면적을 줄인다. - axios 인터셉터로 공통 401/403 처리하면 화면별 예외 로직을 줄이고 일관성을 높인다. - 필드별 검증, 즉시 에러 표시, 포커스 이동, aria-label을 넣으면 접근성이 크게 개선된다. 3) 리스크 - 갱신 토큰 정책 누락 시 장기 사용 시 세션 무효화 타이밍이 어긋날 수 있다. - 서버 유효성 규칙과 화면 유효성 규칙이 다르면 로그인 실패 경험이 불필요하게 증가한다. - 쿠키/헤더 정책 변경 시 브라우저별 동작 차이로 로그인 유지성이 깨질 수 있다. - 인터셉터가 모든 요청을 가로채면 예외가 잦은 화면에서 잘못된 에러 노출이 생길 수 있다. 4) 실행 체크리스트 - [] 로그인 UX 스펙(입력 규칙, 오류 문구, 로딩 상태)을 먼저 확정한다. - [] Spring Boot 인증 필터와 JWT, 예외 응답 포맷을 명세한다. - [] Vue axios 인스턴스와 인터셉터 정책(재시도, 갱신, 안내)을 설계한다. - [] 인증 필요 라우트를 미들웨어/라우터 가드로 제한한다. - [] Pinia 또는 Vuex에 사용자 상태, 권한, 로딩/에러 상태를 중앙화한다. - [] 스크린리더, 키보드, 에러 안내 포커스 동작을 점검한다. turn.completed"
+    }
+  ],
+  "tasks": [
+    "- [ ] [backend] {\"type\":\" {\"type\":\" {\"type\":\" {\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":8460,\"cached_input_tokens\":8192,\"output_tokens\":219...",
+    "- [ ] [frontend] {\"type\":\" {\"type\":\" {\"type\":\" {\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":8441,\"cached_input_tokens\":8064,\"output_tokens\":140..."
+  ],
+  "rawMarkdownPath": "/home/fenrir/01.fenrir/issue-agent/server/.sandbox/artifacts/84409337-4309-4dcc-b461-260636ee4c71.md",
+  "rawJsonPath": "/home/fenrir/01.fenrir/issue-agent/server/.sandbox/artifacts/84409337-4309-4dcc-b461-260636ee4c71.json"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "generated-1d2e8abe-80e0-45bc-9f12-0e38cdd5cab4",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "echo \"no tests\""
+  }
+}

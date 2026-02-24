@@ -1,0 +1,12 @@
+{
+  "name": "generated-b36fee23-ddfb-4578-8e04-376c8b417b9a",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "cors": "2.8.5",
+    "express": "^4.19.2"
+  }
+}
